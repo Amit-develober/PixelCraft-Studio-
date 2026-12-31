@@ -58,7 +58,7 @@
     /* ============ TYPOGRAPHY ============ */
     h1, h2, h3, .display { font-family: var(--font-display); line-height: 1.12; letter-spacing: -0.02em; }
 
-    .section { padding: 104px 0; position: relative; }
+    .section { padding: 104px 0; position: relative; content-visibility: auto; contain-intrinsic-size: auto 760px; }
     .section--alt { background: var(--bg-soft); }
 
     .eyebrow {
@@ -75,7 +75,7 @@
     .eyebrow::before {
       content: "";
       width: 22px; height: 2px;
-      background: var(--grad);
+      background: var(--cyan);
       border-radius: 2px;
     }
 
@@ -84,13 +84,7 @@
     .section-head { margin-bottom: 56px; }
     .section-head--center { text-align: center; display: flex; flex-direction: column; align-items: center; }
 
-    .grad-text {
-      background: var(--grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
+    .grad-text { color: var(--cyan); }
 
     /* ============ BUTTONS ============ */
     .btn {
@@ -112,11 +106,11 @@
     .btn:hover svg { transform: translateX(3px); }
 
     .btn--primary {
-      background: var(--grad);
+      background: var(--violet);
       color: #fff;
-      box-shadow: 0 10px 30px -8px rgba(124,108,255,.55);
+      box-shadow: 0 6px 16px -8px rgba(0,0,0,.5);
     }
-    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px -8px rgba(124,108,255,.65); }
+    .btn--primary:hover { background: #8d7fff; transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(0,0,0,.55); }
 
     .btn--ghost {
       background: rgba(255,255,255,.04);
@@ -149,7 +143,7 @@
     .nav-links a { font-size: 15px; font-weight: 500; color: var(--muted); transition: color .2s; position: relative; }
     .nav-links a::after {
       content: ""; position: absolute; left: 0; bottom: -6px;
-      width: 0; height: 2px; border-radius: 2px; background: var(--grad);
+      width: 0; height: 2px; border-radius: 2px; background: var(--cyan);
       transition: width .25s ease;
     }
     .nav-links a:hover { color: var(--text); }
@@ -246,7 +240,7 @@
       margin-bottom: 26px;
     }
     .hero-badge .pill {
-      background: var(--grad);
+      background: var(--violet);
       color: #fff;
       font-weight: 700;
       font-size: 12px;
@@ -320,13 +314,14 @@
       min-width: 0;
     }
     .urlbar svg { flex-shrink: 0; }
+    .url-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .browser-body { padding: 26px 28px 30px; }
     .mini-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
     .mini-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
-    .mini-logo i { width: 16px; height: 16px; border-radius: 5px; background: var(--grad); }
+    .mini-logo i { width: 16px; height: 16px; border-radius: 5px; background: var(--violet); }
     .mini-links { display: flex; gap: 16px; font-size: 11.5px; color: var(--muted); }
-    .mini-links i:last-child { color: #fff; background: var(--grad); padding: 4px 12px; border-radius: 999px; font-style: normal; font-weight: 600; }
+    .mini-links i:last-child { color: #fff; background: var(--violet); padding: 4px 12px; border-radius: 999px; font-style: normal; font-weight: 600; }
 
     .mini-hero { text-align: center; padding: 12px 8px 24px; }
     .mini-hero .tag {
@@ -341,17 +336,17 @@
       margin-bottom: 12px;
     }
     .mini-hero h3 { font-size: 24px; }
-    .mini-hero h3 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .mini-hero h3 span { color: var(--cyan); }
     .mini-hero p { font-size: 12px; color: var(--muted); margin: 8px 0 16px; }
     .mini-cta {
       display: inline-block;
-      background: var(--grad);
+      background: var(--violet);
       color: #fff;
       font-size: 12px;
       font-weight: 600;
       padding: 9px 24px;
       border-radius: 999px;
-      box-shadow: 0 8px 22px -6px rgba(124,108,255,.6);
+      box-shadow: 0 6px 14px -6px rgba(0,0,0,.4);
     }
 
     .mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -462,7 +457,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 1px;
-      background: var(--grad);
+      background: var(--violet);
       opacity: 0;
       transition: opacity .3s ease;
     }
@@ -475,7 +470,7 @@
       display: grid;
       place-items: center;
       margin-bottom: 22px;
-      background: var(--grad-soft);
+      background: rgba(124,108,255,.10);
       border: 1px solid rgba(124,108,255,.25);
     }
     .service h3 { font-size: 20px; margin-bottom: 10px; }
@@ -550,7 +545,7 @@
     .pm-bar i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.28); }
     .pm-line { height: 8px; border-radius: 4px; background: rgba(255,255,255,.16); }
     .pm-line--title { width: 72%; height: 12px; margin-top: 6px; background: rgba(255,255,255,.4); }
-    .pm-line--grad { width: 46%; background: var(--grad); }
+    .pm-line--grad { width: 46%; background: var(--violet); }
     .pm-block { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
     .pm-block i { height: 30px; border-radius: 7px; background: rgba(255,255,255,.09); }
 
@@ -601,11 +596,7 @@
       font-family: var(--font-display);
       font-size: 44px;
       font-weight: 700;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      opacity: .85;
+      color: rgba(234,238,247,.16);
       line-height: 1;
       margin-bottom: 40px;
     }
@@ -645,7 +636,7 @@
       transition: transform .3s ease, border-color .3s ease;
     }
     .testi:hover { transform: translateY(-6px); border-color: rgba(255,107,158,.3); }
-    .testi .quote-mark { font-family: var(--font-display); font-size: 46px; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .testi .quote-mark { font-family: var(--font-display); font-size: 46px; line-height: 1; color: rgba(234,238,247,.18); }
     .testi p { color: #c6cddd; font-size: 15px; flex: 1; }
     .testi-author { display: flex; align-items: center; gap: 14px; }
     .avatar {
@@ -747,7 +738,7 @@
     .faq-icon {
       width: 30px; height: 30px;
       border-radius: 9px;
-      background: var(--grad-soft);
+      background: rgba(124,108,255,.10);
       border: 1px solid rgba(124,108,255,.25);
       display: grid;
       place-items: center;
@@ -846,26 +837,8 @@
     .reveal:not(.visible) .section-sub { opacity: 0; transform: translateY(16px); }
     .reveal:not(.visible) .eyebrow::before { width: 0; }
 
-    /* gentle shimmer sweep across gradient words in titles */
-    .section-title .grad-text,
-    .hero h1 .grad-text,
-    .cta-box h2 .grad-text {
-      background: linear-gradient(120deg, #7c6cff, #4cc9f0, #b39dff, #7c6cff);
-      background-size: 300% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      animation: titleShimmer 8s linear infinite;
-    }
-    @keyframes titleShimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 300% center; }
-    }
-
     /* ============ FEATURED LIVE DEMO CARD ============ */
-    .project--featured { grid-column: 1 / -1; }
-    .project--featured .project-info { padding-top: 26px; }
+    /* same size as the other project cards (one grid column) */
 
     .demo-browser {
       background: #0d1220;
@@ -875,7 +848,7 @@
     .demo-screen {
       display: block;
       position: relative;
-      aspect-ratio: 16 / 8.4;
+      height: 250px;
       overflow: hidden;
       background: #0d1220;
       cursor: pointer;
@@ -931,7 +904,6 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       .browser, .float-card { animation: none; }
       .marquee-track { animation: none; }
-      .section-title .grad-text, .hero h1 .grad-text, .cta-box h2 .grad-text { animation: none; }
       .section-head .eyebrow, .section-head .section-title, .section-head .section-sub,
       .section-head .eyebrow::before { transition: none; }
       .reveal:not(.visible) .eyebrow,
@@ -970,7 +942,6 @@
       .pricing-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
       .project-info { flex-direction: column; align-items: flex-start; }
       .project-result { text-align: left; }
-      .project--featured .project-info { flex-direction: column; }
     }
 
     @media (max-width: 560px) {
@@ -980,9 +951,8 @@
       .mini-cards { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-bottom { justify-content: center; text-align: center; }
-      .demo-screen { aspect-ratio: 16 / 10; }
+      .demo-screen { height: 200px; }
       .urlbar { font-size: 10px; }
-      .urlbar spanoverflow { display: none; }
     }
   </style>
 </head>
@@ -1226,20 +1196,20 @@
                 <div class="dots"><i></i><i></i><i></i></div>
                 <div class="urlbar">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#40cd82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">amit-develober.github.io/Glitter---Lashes/</span>
+                  <span class="url-text">amit-develober.github.io/Glitter---Lashes/</span>
                 </div>
                 <span class="project-tag project-tag--live" style="position:static;">Live Demo</span>
               </div>
               <a class="demo-screen" href="https://amit-develober.github.io/Glitter---Lashes/" target="_blank" rel="noopener" aria-label="Open the Glitter and Lashes live demo">
                 <div class="demo-scale" id="demoScale">
-                  <iframe src="https://amit-develober.github.io/Glitter---Lashes/" loading="lazy" title="Live preview — Glitter &amp; Lashes salon landing page" tabindex="-1"></iframe>
+                  <iframe data-src="https://amit-develober.github.io/Glitter---Lashes/" title="Live preview — Glitter &amp; Lashes salon landing page" tabindex="-1"></iframe>
                 </div>
               </a>
             </div>
             <div class="project-info">
               <div>
-                <h3>Glitter &amp; Lashes <span class="grad-text">— Unisex Salon</span></h3>
-                <p>Our live demo: a warm, elegant landing page for a unisex salon — keratin, bridal makeup, hydra facials &amp; more.</p>
+                <h3>Glitter &amp; Lashes — Unisex Salon</h3>
+                <p>Our live demo: an elegant, conversion-focused page for a unisex salon.</p>
               </div>
               <div class="project-result">
                 <a class="btn btn--primary demo-link" href="https://amit-develober.github.io/Glitter---Lashes/" target="_blank" rel="noopener">
@@ -1653,6 +1623,7 @@
     // ===== Fit live demo iframe preview to its frame =====
     const demoScreen = document.querySelector('.demo-screen');
     const demoScaler = document.getElementById('demoScale');
+    const demoIframe = demoScaler ? demoScaler.querySelector('iframe') : null;
     const fitDemo = () => {
       if (!demoScreen || !demoScaler) return;
       const scale = demoScreen.clientWidth / 1440;
@@ -1662,6 +1633,28 @@
     window.addEventListener('resize', fitDemo);
     if (window.ResizeObserver && demoScreen) {
       new ResizeObserver(fitDemo).observe(demoScreen);
+    }
+
+    // Lazy-load the demo site only when the card is near the viewport
+    // (keeps low-end devices fast — no heavy iframe on page load)
+    if (demoIframe) {
+      const loadDemo = () => {
+        if (demoIframe.dataset.src) {
+          demoIframe.src = demoIframe.dataset.src;
+          delete demoIframe.dataset.src;
+        }
+      };
+      if ('IntersectionObserver' in window && demoScreen) {
+        const demoObserver = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) {
+            loadDemo();
+            demoObserver.disconnect();
+          }
+        }, { rootMargin: '300px' });
+        demoObserver.observe(demoScreen);
+      } else {
+        loadDemo();
+      }
     }
 
     // ===== Smooth scroll offset for fixed header =====
