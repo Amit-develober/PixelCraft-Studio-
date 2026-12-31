@@ -317,6 +317,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      min-width: 0;
     }
     .urlbar svg { flex-shrink: 0; }
 
@@ -833,11 +834,111 @@
     .d-4 { transition-delay: .32s; }
     .d-5 { transition-delay: .40s; }
 
+    /* ============ TITLE BOX MICRO-ANIMATIONS ============ */
+    /* staggered entrance: eyebrow slides in, title rises, sub follows */
+    .section-head .eyebrow { transition: opacity .6s ease .05s, transform .6s ease .05s; }
+    .section-head .section-title { transition: opacity .75s cubic-bezier(.2,.65,.3,1) .16s, transform .75s cubic-bezier(.2,.65,.3,1) .16s; }
+    .section-head .section-sub { transition: opacity .75s cubic-bezier(.2,.65,.3,1) .3s, transform .75s cubic-bezier(.2,.65,.3,1) .3s; }
+    .section-head .eyebrow::before { transition: width .7s cubic-bezier(.2,.65,.3,1) .38s; }
+
+    .reveal:not(.visible) .eyebrow { opacity: 0; transform: translateX(-18px); }
+    .reveal:not(.visible) .section-title { opacity: 0; transform: translateY(22px) scale(.98); }
+    .reveal:not(.visible) .section-sub { opacity: 0; transform: translateY(16px); }
+    .reveal:not(.visible) .eyebrow::before { width: 0; }
+
+    /* gentle shimmer sweep across gradient words in titles */
+    .section-title .grad-text,
+    .hero h1 .grad-text,
+    .cta-box h2 .grad-text {
+      background: linear-gradient(120deg, #7c6cff, #4cc9f0, #b39dff, #7c6cff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: titleShimmer 8s linear infinite;
+    }
+    @keyframes titleShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    /* ============ FEATURED LIVE DEMO CARD ============ */
+    .project--featured { grid-column: 1 / -1; }
+    .project--featured .project-info { padding-top: 26px; }
+
+    .demo-browser {
+      background: #0d1220;
+      border-bottom: 1px solid var(--stroke);
+      overflow: hidden;
+    }
+    .demo-screen {
+      display: block;
+      position: relative;
+      aspect-ratio: 16 / 8.4;
+      overflow: hidden;
+      background: #0d1220;
+      cursor: pointer;
+    }
+    .demo-scale {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1440px;
+      height: 920px;
+      transform-origin: 0 0;
+    }
+    .demo-scale iframe {
+      width: 1440px;
+      height: 920px;
+      border: 0;
+      pointer-events: none;
+    }
+    /* soft fade at the bottom of the preview */
+    .demo-screen::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 90px;
+      background: linear-gradient(180deg, transparent, rgba(7,10,19,.55));
+      pointer-events: none;
+    }
+
+    .project-tag--live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #baf5d4;
+      border-color: rgba(64,205,130,.4);
+    }
+    .project-tag--live::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #40cd82;
+      animation: livePulse 1.8s ease-out infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(64,205,130,.55); }
+      100% { box-shadow: 0 0 0 9px rgba(64,205,130,0); }
+    }
+
+    .demo-link { padding: 12px 26px; font-size: 14.5px; }
+    .demo-link svg { transition: transform .25s ease; }
+    .demo-link:hover svg { transform: translate(2px, -2px); }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .browser, .float-card { animation: none; }
       .marquee-track { animation: none; }
+      .section-title .grad-text, .hero h1 .grad-text, .cta-box h2 .grad-text { animation: none; }
+      .section-head .eyebrow, .section-head .section-title, .section-head .section-sub,
+      .section-head .eyebrow::before { transition: none; }
+      .reveal:not(.visible) .eyebrow,
+      .reveal:not(.visible) .section-title,
+      .reveal:not(.visible) .section-sub { opacity: 1; transform: none; }
+      .reveal:not(.visible) .eyebrow::before { width: 22px; }
+      .project-tag--live::before { animation: none; }
     }
 
     /* ============ RESPONSIVE ============ */
@@ -869,6 +970,7 @@
       .pricing-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
       .project-info { flex-direction: column; align-items: flex-start; }
       .project-result { text-align: left; }
+      .project--featured .project-info { flex-direction: column; }
     }
 
     @media (max-width: 560px) {
@@ -878,6 +980,9 @@
       .mini-cards { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-bottom { justify-content: center; text-align: center; }
+      .demo-screen { aspect-ratio: 16 / 10; }
+      .urlbar { font-size: 10px; }
+      .urlbar spanoverflow { display: none; }
     }
   </style>
 </head>
@@ -1113,6 +1218,38 @@
         </div>
 
         <div class="work-grid">
+
+          <!-- ===== FEATURED LIVE DEMO ===== -->
+          <article class="project project--featured reveal">
+            <div class="demo-browser">
+              <div class="browser-bar">
+                <div class="dots"><i></i><i></i><i></i></div>
+                <div class="urlbar">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#40cd82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">amit-develober.github.io/Glitter---Lashes/</span>
+                </div>
+                <span class="project-tag project-tag--live" style="position:static;">Live Demo</span>
+              </div>
+              <a class="demo-screen" href="https://amit-develober.github.io/Glitter---Lashes/" target="_blank" rel="noopener" aria-label="Open the Glitter and Lashes live demo">
+                <div class="demo-scale" id="demoScale">
+                  <iframe src="https://amit-develober.github.io/Glitter---Lashes/" loading="lazy" title="Live preview — Glitter &amp; Lashes salon landing page" tabindex="-1"></iframe>
+                </div>
+              </a>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Glitter &amp; Lashes <span class="grad-text">— Unisex Salon</span></h3>
+                <p>Our live demo: a warm, elegant landing page for a unisex salon — keratin, bridal makeup, hydra facials &amp; more.</p>
+              </div>
+              <div class="project-result">
+                <a class="btn btn--primary demo-link" href="https://amit-develober.github.io/Glitter---Lashes/" target="_blank" rel="noopener">
+                  Open Live Demo
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
           <article class="project reveal">
             <div class="project-thumb pt--1">
               <span class="project-tag">Florist</span>
@@ -1512,6 +1649,20 @@
         }
       });
     });
+
+    // ===== Fit live demo iframe preview to its frame =====
+    const demoScreen = document.querySelector('.demo-screen');
+    const demoScaler = document.getElementById('demoScale');
+    const fitDemo = () => {
+      if (!demoScreen || !demoScaler) return;
+      const scale = demoScreen.clientWidth / 1440;
+      demoScaler.style.transform = 'scale(' + scale + ')';
+    };
+    fitDemo();
+    window.addEventListener('resize', fitDemo);
+    if (window.ResizeObserver && demoScreen) {
+      new ResizeObserver(fitDemo).observe(demoScreen);
+    }
 
     // ===== Smooth scroll offset for fixed header =====
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
