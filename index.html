@@ -397,19 +397,16 @@
     }
     .float-card b { display: block; font-size: 14px; font-family: var(--font-display); }
     .float-card small { font-size: 11.5px; color: var(--muted); }
-    .float-card--conv {
-      top: 34px; right: -26px;
-    }
-    .float-card--lead {
-      bottom: -24px; left: -30px;
-    }
+    .float-card--conv { top: 34px; right: -26px; }
+    .float-card--conv .fc-ico { background: linear-gradient(135deg, rgba(124,108,255,.25), rgba(76,201,240,.2)); }
+    .float-card--lead { bottom: -24px; left: -30px; }
+    .float-card--lead .fc-ico { background: linear-gradient(135deg, rgba(64,205,130,.22), rgba(76,201,240,.16)); }
     .lead-dot { width: 8px; height: 8px; border-radius: 50%; background: #40cd82; box-shadow: 0 0 0 4px rgba(64,205,130,.18); }
 
     @keyframes floaty {
       0%, 100% { transform: translateY(0) rotate(1.5deg); }
       50% { transform: translateY(-14px) rotate(1.5deg); }
     }
-    .float-card--conv, .float-card--lead { transform: none; }
     .float-card--conv { animation: floatCard 6s .8s ease-in-out infinite; }
     .float-card--lead { animation: floatCard 6.6s .4s ease-in-out infinite; }
     @keyframes floatCard {
@@ -566,19 +563,9 @@
     .project-info { padding: 24px 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .project-info h3 { font-size: 20px; margin-bottom: 5px; }
     .project-info p { color: var(--muted); font-size: 14px; }
-    .project-result {
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .project-result .r {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-    }
-    .project-result .r-l {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .project-result { text-align: right; flex-shrink: 0; }
+    .project-result .r { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+    .project-result .r-l { font-size: 11.5px; color: var(--muted); }
 
     /* ============ PROCESS ============ */
     .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
@@ -750,11 +737,7 @@
       transition: transform .35s ease;
     }
     .faq-item.active .faq-icon { transform: rotate(45deg); }
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .4s ease;
-    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
     .faq-a p { padding: 0 26px 24px; color: var(--muted); font-size: 15px; }
 
     /* ============ CTA ============ */
@@ -1363,7 +1346,7 @@
             <ul class="features">
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Launch, plus:</li>
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Conversion-focused copywriting</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sunset animations &amp; micro-interactions</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Scroll animations &amp; micro-interactions</li>
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Analytics &amp; lead tracking setup</li>
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp &amp; social integration</li>
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>2 revision rounds</li>
