@@ -2,7 +2,7 @@
 
 **Landing pages that turn visitors into customers.**
 
-PixelCraft Studio is a web design studio for small businesses. We craft fast, beautiful, conversion-focused landing pages — launched in as little as 7 days.
+PixelCraft Studio is a web design studio for small businesses. We do one thing, and we do it to perfection — crafting fast, beautiful, conversion-focused landing pages, launched in as little as 7 days.
 
 ## ✨ What's Inside
 
@@ -11,16 +11,20 @@ A fully self-contained, single-file professional agency website (`index.html`) f
 - 🌑 **Premium dark theme** with violet → cyan gradient accents
 - 🖥️ **Hero section** with animated browser mockup & floating stat cards
 - 🏷️ **Trusted-by marquee** (infinite scroll, pause on hover)
-- 🧰 **6 service cards** with hover micro-interactions
+- 🎯 **Landing-page-focused services** — custom design, speed on every device, built to convert
 - 💼 **Portfolio grid** with CSS-crafted project mockups & results
 - 🔄 **4-step process** timeline
 - ⭐ **Client testimonials**
-- 💰 **3-tier pricing** (Launch / Growth / Scale) with a highlighted popular plan
 - ❓ **Interactive FAQ accordion**
 - 🚀 **CTA band** + rich footer with social links
 - 📱 **Fully responsive** — mobile hamburger menu, tablet & phone breakpoints
 - ♿ **Accessible** — semantic HTML, aria labels, `prefers-reduced-motion` support
 - ⚡ **Zero dependencies** — no frameworks, no build step, one HTML file
+
+## 📁 Assets
+
+- `assets/pixelcraft-logo.svg` — logo mark (icon only)
+- `assets/pixelcraft-logo-full.svg` — logo with wordmark
 
 ## 🚀 Hosting on GitHub Pages
 
@@ -40,7 +44,6 @@ https://amit-develober.github.io/PixelCraft-Studio-/
 |---|---|
 | Brand name / logo | `.logo` in header & footer |
 | Email address | Search for `hello@pixelcraftstudio.com` |
-| Pricing | `#pricing` section |
 | Portfolio projects | `#work` section |
 | Testimonials | `#testimonials` section |
 | Colors | `:root` CSS variables at the top of the `<style>` block |

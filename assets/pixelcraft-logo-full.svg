@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 96" width="920" height="192">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C6CFF"/>
+      <stop offset="1" stop-color="#4CC9F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="16" width="26" height="26" rx="7" fill="url(#g)"/>
+  <rect x="38" y="16" width="26" height="26" rx="7" fill="#7C6CFF" opacity=".55"/>
+  <rect x="8" y="46" width="26" height="26" rx="7" fill="#4CC9F0" opacity=".55"/>
+  <rect x="38" y="46" width="26" height="26" rx="7" fill="url(#g)"/>
+  <text x="86" y="56" font-family="'Space Grotesk','Inter',Arial,sans-serif" font-size="34" font-weight="700" fill="#EAEFF7" letter-spacing="-0.5">PixelCraft</text>
+  <text x="316" y="56" font-family="'Space Grotesk','Inter',Arial,sans-serif" font-size="34" font-weight="500" fill="#9AA5BC">Studio</text>
+</svg>
